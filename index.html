@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michael&Mary | Professional Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Modern Dark Theme & Smooth Animations */
+        :root {
+            --primary: #38bdf8;
+            --bg-dark: #020617;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        body { 
+            background: radial-gradient(circle at top right, #1e293b, var(--bg-dark)); 
+            color: var(--text-main); 
+            font-family: 'Inter', -apple-system, sans-serif; 
+            margin: 0; 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            width: 100%;
+            max-width: 440px;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Navigation */
+        nav { 
+            margin-bottom: 30px; 
+            padding-bottom: 15px; 
+            border-bottom: 1px solid rgba(255,255,255,0.1); 
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        nav a { 
+            color: var(--text-dim); 
+            text-decoration: none; 
+            font-weight: 600; 
+            font-size: 0.85rem; 
+            cursor: pointer; 
+            transition: 0.3s;
+        }
+        nav a:hover, .active-nav { color: var(--primary); }
+
+        /* Section Visibility Toggle */
+        .content-section { display: none; animation: fadeIn 0.5s ease forwards; }
+        .active-section { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Styles */
+        .profile-img { width: 90px; height: 90px; border-radius: 50%; border: 2px solid var(--primary); margin-bottom: 15px; }
+        .domain-tag { font-size: 0.7rem; color: var(--primary); letter-spacing: 2px; text-transform: uppercase; display: block; margin-bottom: 5px; }
+
+        /* Project Grid */
+        .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 25px; }
+        .project-item { 
+            background: rgba(15, 23, 42, 0.5); 
+            padding: 15px; border-radius: 15px; 
+            border: 1px solid rgba(255,255,255,0.05); 
+            text-align: left;
+            transition: 0.3s;
+        }
+        .project-item:hover { border-color: var(--primary); transform: scale(1.03); }
+        .project-item h4 { margin: 0; color: var(--primary); font-size: 0.9rem; }
+        .project-item p { margin: 5px 0 0; color: var(--text-dim); font-size: 0.75rem; }
+
+        /* Form Styling */
+        .form-group { text-align: left; margin-bottom: 15px; }
+        label { font-size: 0.7rem; color: var(--primary); font-weight: bold; display: block; margin-bottom: 5px; }
+        input, textarea { 
+            width: 100%; padding: 12px; background: rgba(15, 23, 42, 0.6); 
+            border: 1px solid #334155; border-radius: 12px; color: white; box-sizing: border-box; 
+        }
+        .btn { 
+            width: 100%; background: var(--primary); color: #020617; padding: 14px; 
+            border: none; border-radius: 12px; font-weight: bold; cursor: pointer; margin-top: 10px;
+        }
+        .btn:hover { background: #7dd3fc; box-shadow: 0 0 20px rgba(56, 189, 248, 0.3); }
+
+        footer { margin-top: 30px; font-size: 0.7rem; color: #475569; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <nav>
+            <a onclick="showSection('home')" id="nav-home" class="active-nav">HOME</a>
+            <a onclick="showSection('projects')" id="nav-projects">PROJECTS</a>
+            <a onclick="showSection('signup')" id="nav-signup" style="background: var(--primary); color: #020617; padding: 4px 12px; border-radius: 8px;">SIGN UP</a>
+        </nav>
+
+        <div id="home" class="content-section active-section">
+            <img src="" alt="MM" class="profile-img">
+            <span class="domain-tag">www.michael&mary.com</span>
+            <h1>M&M</h1>
+            <p style="color: var(--text-dim); font-size: 0.95rem; line-height: 1.6;">
+                Digital Architect & Designer. Creating high-performance web experiences with a focus on minimalist aesthetics.
+            </p>
+        </div>
+
+        <div id="projects" class="content-section">
+            <h3 style="margin-top: 0;">Featured Work</h3>
+            <div class="project-grid">
+                <div class="project-item">
+                    <h4>Nexus UI</h4>
+                    <p>Analytics dashboard design.</p>
+                </div>
+                <div class="project-item">
+                    <h4>Glow App</h4>
+                    <p>Mobile wellness interface.</p>
+                </div>
+                <div class="project-item">
+                    <h4>Aether</h4>
+                    <p>AI Branding concept.</p>
+                </div>
+                <div class="project-item">
+                    <h4>Pulse</h4>
+                    <p>E-commerce platform.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="signup" class="content-section">
+            <h3 style="margin-top: 0;">Join the Network</h3>
+            <p style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 20px;">Enter your details to stay updated.</p>
+            
+            <form action="https://formspree.io/f/xvzbpaze-formspree-id" method="POST">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="fullname" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn">Create Account</button>
+            </form>
+        </div>
+
+        <div id="thanks" class="content-section">
+            <i class="fas fa-check-circle" style="font-size: 3rem; color: var(--primary); margin-bottom: 15px;"></i>
+            <h3>Success!</h3>
+            <p style="color: var(--text-dim);">Your application has been received. Check your email for next steps.</p>
+            <button onclick="showSection('home')" class="btn" style="background: transparent; border: 1px solid var(--primary); color: var(--primary);">Back to Home</button>
+        </div>
+    </div>
+
+    <footer>&copy; 2026 MICHAEL&MARY. ALL RIGHTS RESERVED.</footer>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active-section'));
+            // Show target section
+            document.getElementById(sectionId).classList.add('active-section');
+            
+            // Update Nav Links styling
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active-nav'));
+            const activeNav = document.getElementById('nav-' + sectionId);
+            if(activeNav) activeNav.classList.add('active-nav');
+        }
+    </script>
+
+</body>
+</html>
